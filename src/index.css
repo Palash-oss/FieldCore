@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: light-dark(#F9F8F6, #0F0F0F);
+  --color-bg-secondary: light-dark(#F1EFE9, #161616);
+  --color-bg-elevated: light-dark(#E9E5DE, #1E1E1E);
+  
+  --color-border: light-dark(#D8D3CB, #2C2C2C);
+  --color-border-strong: light-dark(#C5BFB5, #3D3D3D);
+  
+  --color-text-primary: light-dark(#1A1A1A, #F2EFE8);
+  --color-text-secondary: light-dark(#5E5B56, #888580);
+  --color-text-muted: light-dark(#8C8882, #4A4744);
+  
+  --color-accent: #E3642E;
+  --color-accent-subtle: #E3642E18;
+  
+  --color-success: #388E3C;
+  --color-error: #D32F2F;
+  --color-error-subtle: #D32F2F10;
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Geist", sans-serif;
+  --font-data: "Geist Mono", monospace;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 500ms;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+@layer base {
+  body {
+    @apply bg-bg-primary text-text-primary font-body antialiased selection:bg-accent selection:text-bg-primary;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    @apply font-display;
+  }
+
+  .font-data {
+    @apply font-data uppercase tracking-wider;
+  }
+
+  input, textarea, select {
+    @apply outline-none ring-0;
+  }
+}
+
+@layer components {
+  .input-field {
+    @apply w-full bg-bg-elevated border border-border px-3.5 py-3 text-[14px] text-text-primary placeholder:text-text-muted focus:border-accent transition-colors duration-150 rounded-none;
+  }
+
+  .btn-gold {
+    @apply bg-accent text-bg-primary font-medium uppercase tracking-[0.15em] text-[13px] py-3.5 px-6 transition-colors duration-150 hover:bg-[#D4B87A] disabled:opacity-70 disabled:cursor-not-allowed rounded-none;
+  }
+
+  .status-pill {
+    @apply h-[22px] px-2 flex items-center font-data text-[10px] tracking-[0.1em] uppercase border rounded-none whitespace-nowrap;
+  }
+
+  .label-mono {
+    @apply font-data text-[10px] text-text-secondary tracking-[0.15em] uppercase mb-2 block;
+  }
+}
+
+.radial-glow {
+  background: light-dark(radial-gradient(circle at center, #F1EFE9 0%, #F9F8F6 100%), radial-gradient(circle at center, #161616 0%, #0F0F0F 100%));
+}
+
+@layer utilities {
+  .bg-bg-primary\/80 {
+    background-color: light-dark(rgba(249, 248, 246, 0.8), rgba(15, 15, 15, 0.8));
+  }
+}
+
+
+
